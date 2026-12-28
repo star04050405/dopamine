@@ -8,6 +8,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FAEFAE">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="多巴胺日历">
 <style>
   :root{
     --bg:#FAEFAE; --ink:#2D1B4E; --pink:#F45BA6; --cyan:#35D6D0;
@@ -184,6 +189,11 @@ document.getElementById("calTable").addEventListener("click",e=>{
 
 renderStats();
 renderCal();
+</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js"));
+}
 </script>
 </body>
 </html>
